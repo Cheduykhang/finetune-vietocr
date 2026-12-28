@@ -1,6 +1,11 @@
-# python 3.11
-pip install torch==2.2.2 torchvision==0.17.2  --index-url https://download.pytorch.org/whl/cu118
-pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
-vietocr == 0.3.13
-ipykernel == 7.1.0
-pip install numpy==1.26.0
+# Python 3.11. Cài torch trước, chọn MỘT dòng theo CUDA của máy (xem bằng nvidia-smi):
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu124
+#   pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cu118
+# rồi: pip install -r requirements_vietocr.txt
+vietocr==0.3.13
+numpy==1.26.4
+opencv-python==4.10.0.84
+opencv-python-headless==4.10.0.84
+onnx==1.18.0
+onnxruntime==1.22.0
+ipykernel==7.1.0  # cho train_vietocr.ipynb
