@@ -31,11 +31,11 @@ Mở `train_vietocr.ipynb`, sửa ô **1. Cấu hình** rồi chạy từ trên 
 python3.11 -m venv venv && source venv/bin/activate      # riêng với môi trường của service
 # cài torch và thư viện theo hướng dẫn trong requirements_vietocr.txt
 
-# 1. Có nhiều file cùng tên vgg_seq2seq.pth: chấm trên val để chọn đúng file train tiếp
+# 1. Xem điểm file gốc và bản finetune cũ (hai file cùng tên)
 python evaluate.py --labels train_data/val.txt --weights model/vgg_seq2seq.pth model/weights/vgg_seq2seq.pth
 
-# 2. Train từ file tốt hơn ở bước 1 (thiếu VRAM thì thêm --batch-size 16)
-python train.py --weights model/weights/vgg_seq2seq.pth --out runs/lan1
+# 2. Train từ file GỐC, không từ bản finetune cũ (thiếu VRAM thì thêm --batch-size 16)
+python train.py --weights model/vgg_seq2seq.pth --out runs/lan1
 
 # 3. So model cũ và mới trên test
 python evaluate.py --weights model/weights/vgg_seq2seq.pth runs/lan1/best.pth > runs/lan1/test.txt
