@@ -1,0 +1,20 @@
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# VietOCR LMDB cache (train_<dataset.name>, valid_<dataset.name>)
+train_*/
+valid_*/
+
+# data
+dataset/
+train_data/
+
+# weights & training output
+*.pth
+*.pt
+*.onnx
+model/weights/
+model/checkpoint/
+train.log
