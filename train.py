@@ -1,7 +1,7 @@
 """
 Fine-tune VietOCR vgg-seq2seq trên train_data (train.txt, val.txt).
 
-    python train.py --weights model/weights/vgg_seq2seq.pth
+    python train.py --weights model/vgg_seq2seq.pth
 
 Kết quả nằm trong runs/<thời gian>/: best.pth, train.log, args.json. File --weights không bị sửa.
 Không đụng tới test.txt; chấm test bằng evaluate.py sau khi train xong.
@@ -24,14 +24,15 @@ from ocr_common import (LineBatches, PAD, load_model, load_samples, make_batches
 
 def parse_args():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--weights', type=Path, required=True, help='file .pth để train tiếp')
+    ap.add_argument('--weights', type=Path, default=Path('model/vgg_seq2seq.pth'),
+                    help='file .pth để train tiếp, mặc định là file GỐC của VietOCR')
     ap.add_argument('--data', type=Path, default=Path('train_data'), help='thư mục chứa train.txt và val.txt')
     ap.add_argument('--out', type=Path, help='thư mục kết quả, mặc định runs/<thời gian>')
     ap.add_argument('--iters', type=int, default=2000)
     ap.add_argument('--batch-size', type=int, default=32, help='giảm xuống 16 hoặc 8 nếu thiếu VRAM')
     ap.add_argument('--lr', type=float, default=1e-4, help='learning rate cao nhất')
     ap.add_argument('--valid-every', type=int, default=200)
-    ap.add_argument('--patience', type=int, default=4, help='dừng sau số lần chấm val liên tiếp không tốt hơn')
+    ap.add_argument('--patience', type=int, default=10, help='dừng sau số lần chấm val liên tiếp không tốt hơn')
     ap.add_argument('--preprocess', choices=('service', 'pil'), default='service',
                     help='cách tiền xử lý khi chấm val: service = BGR + cv2 như đang chạy, pil = RGB + PIL')
     ap.add_argument('--workers', type=int, default=4)

@@ -22,3 +22,8 @@ train.log
 # train.py
 runs/
 *.tar.gz
+
+# môi trường conda trên máy này
+.conda/
+
+/data_huggingface/
