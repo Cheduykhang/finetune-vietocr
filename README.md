@@ -16,10 +16,15 @@ finetune-vietocr/
     ├── train.txt  val.txt  test.txt     mỗi dòng: đường_dẫn_ảnh<TAB>nhãn
     ├── real_train/                      ảnh thật của cả train và val
     ├── synth_v2/                        ảnh giả, chỉ cho train
-    └── real_pilot/                      ảnh thật của test
+    ├── real_pilot/                      ảnh thật của test
+    ├── real_moi/                        ảnh thật thêm ngày 29/12/2026, nằm ở cả train, val và test_moi (soát nhãn: xem_nhan.html)
+    ├── synth_dan_toc/                   tên người và địa danh dân tộc giả, chỉ cho train
+    ├── test_dan_toc.txt  test_doi_chung.txt   200 dòng dân tộc và 200 dòng Kinh, ảnh giả, không train
+    ├── synth_iden/                      dòng đặc điểm nhận dạng giả, chỉ cho train
+    └── test_moi.txt                     thẻ có trong log 23 và 29/12, không train
 ```
 
-Chỉ dùng ba file `train.txt`, `val.txt`, `test.txt`. Không dùng `real_train/annotation.txt`, vì nó chứa cả các dòng val.
+Chỉ dùng các file `train.txt`, `val.txt`, `test.txt`, `test_moi.txt`, `test_dan_toc.txt`, `test_doi_chung.txt`. Không dùng `real_train/annotation.txt`, vì nó chứa cả các dòng val.
 
 ## Cách 1: notebook
 
@@ -39,6 +44,8 @@ python train.py --weights model/vgg_seq2seq.pth --out runs/lan1
 
 # 3. So model cũ và mới trên test
 python evaluate.py --weights model/weights/vgg_seq2seq.pth runs/lan1/best.pth > runs/lan1/test.txt
+
+python evaluate.py --labels train_data/test_moi.txt --weights model/weights/vgg_seq2seq.pth runs/lan1/best.pth
 
 # 4. Đổi sang ONNX (tự kiểm tra đọc giống .pth)
 python export_onnx.py --weights runs/lan1/best.pth --out runs/lan1/onnx

@@ -21,7 +21,8 @@ SIZE = (32, 32, 512)  # cao, rộng tối thiểu, rộng tối đa; phải gi�
 PAD, MASK = 0, 3
 GROUPS = {'name': 'họ tên', 'res': 'địa chỉ', 'origin': 'địa chỉ', 'birth': 'địa chỉ', 'address': 'địa chỉ',
           'mrz1': 'MRZ', 'mrz2': 'MRZ', 'mrz3': 'MRZ', 'dob': 'ngày tháng', 'expiry': 'ngày tháng',
-          'issue': 'ngày tháng', 'date': 'ngày tháng', 'id': 'số CCCD'}
+          'issue': 'ngày tháng', 'date': 'ngày tháng', 'id': 'số CCCD', 'iden': 'nhận dạng',
+          'ethnic': 'họ tên', 'highland': 'địa chỉ'}
 
 
 def utf8_console():
@@ -208,7 +209,7 @@ def summary(scores):
 
 def print_table(columns):
     """columns: {tên cột: kết quả của score()}."""
-    fields = ['họ tên', 'địa chỉ', 'MRZ', 'ngày tháng', 'số CCCD', 'khác', 'tất cả']
+    fields = ['họ tên', 'địa chỉ', 'MRZ', 'ngày tháng', 'số CCCD', 'nhận dạng', 'khác', 'tất cả']
     width = max(24, *(len(name) + 2 for name in columns))
     print(f"{'Trường':<12}" + ''.join(f'{name:>{width}}' for name in columns))
     for field in fields:
